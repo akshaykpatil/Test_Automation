@@ -43,6 +43,13 @@ $env:HEADLESS = "false"
 python -m pytest .\tests -m ui
 ```
 
+The UI sanity suite is collected from `tests/ui/sanity.py` and can be run
+directly with:
+
+```powershell
+python -m pytest .\tests\ui\sanity.py
+```
+
 ## Repeated batch runs
 
 Double-click `run_tests_loop.bat` to run the full suite repeatedly. Each run
@@ -75,6 +82,7 @@ pytest
 - Checkbox defaults and state changes.
 - API health check and practice API root response.
 
-The practice site contains many more independent exercises. Add focused tests
-under `tests/ui/` or `tests/api/` as coverage is expanded; keep individual
-scenarios isolated and label them with the `ui` or `api` pytest marker.
+The practice site contains many more independent exercises. Add focused UI
+scenarios to `tests/ui/sanity.py` and API tests under `tests/api/`; keep
+individual scenarios isolated and label them with the `ui` or `api` pytest
+marker.
