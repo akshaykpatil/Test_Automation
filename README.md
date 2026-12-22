@@ -83,6 +83,7 @@ pytest
 - API health check and practice API root response.
 
 The practice site contains many more independent exercises. Add focused UI
-scenarios to `tests/ui/sanity.py` and API tests under `tests/api/`; keep
+scenarios to `tests/ui/sanity.py` and keep page interactions and locators in
+page objects under `framework/pages/`. Add API tests under `tests/api/`; keep
 individual scenarios isolated and label them with the `ui` or `api` pytest
 marker.
