@@ -76,7 +76,36 @@ def test_drag_and_drop_swaps_columns(page: Page) -> None:
     expect(drag_and_drop_page.column_a).to_contain_text("A")
     expect(drag_and_drop_page.column_b).to_contain_text("B")
 
-    drag_and_drop_page.drag_a_to_b()
+    drag_and_drop_page.drag_and_drop(
+        drag_and_drop_page.column_a,
+        drag_and_drop_page.column_b,
+    )
 
     expect(drag_and_drop_page.column_a).to_contain_text("B")
     expect(drag_and_drop_page.column_b).to_contain_text("A")
+
+@pytest.mark.ui
+def test_drag_drop_circles(page: Page) -> None:
+    drag_and_drop_page = DragAndDropPage(page)
+    drag_and_drop_page.open("/drag-and-drop")
+
+    expect(drag_and_drop_page.red_circle).to_be_visible()
+    expect(drag_and_drop_page.blue_circle).to_be_visible()
+    expect(drag_and_drop_page.green_circle).to_be_visible()
+
+    drag_and_drop_page.drag_and_drop(
+        drag_and_drop_page.red_circle,
+        drag_and_drop_page.drop_box
+    )
+    drag_and_drop_page.drag_and_drop(
+        drag_and_drop_page.blue_circle,
+        drag_and_drop_page.drop_box
+    )
+    drag_and_drop_page.drag_and_drop(
+        drag_and_drop_page.green_circle,
+        drag_and_drop_page.drop_box
+    )
+
+    expect(drag_and_drop_page.drop_red_circle).to_be_visible()
+    expect(drag_and_drop_page.drop_blue_circle).to_be_visible()
+    expect(drag_and_drop_page.drop_green_circle).to_be_visible()

@@ -19,10 +19,46 @@ If PowerShell blocks virtual-environment activation, run the commands with
 
 ## Run tests
 
+Run these commands from the repository root, with the virtual environment
+activated (or replace `python` with `.venv\Scripts\python.exe`):
+
+Run the entire suite:
+
 ```powershell
-pytest
-pytest -m ui
-pytest -m api
+python -m pytest
+```
+
+Run tests by folder or file:
+
+```powershell
+python -m pytest .\tests              # Every test under tests
+python -m pytest .\tests\ui           # Every UI test
+python -m pytest .\tests\api          # Every API test
+python -m pytest .\tests\ui\sanity.py # Tests in one file
+```
+
+Run one test by its node ID (file path followed by `::test_name`):
+
+```powershell
+python -m pytest .\tests\ui\sanity.py::test_drag_and_drop_swaps_columns
+```
+
+Select tests by marker or name:
+
+```powershell
+python -m pytest -m ui                 # UI-marked tests
+python -m pytest -m api                # API-marked tests
+python -m pytest -k drag               # Test names containing "drag"
+python -m pytest .\tests\ui -k "login" # Login tests in the UI folder
+```
+
+Add `-v` for each test's result, `-x` to stop after the first failure, or
+`--collect-only` to list tests without running them:
+
+```powershell
+python -m pytest .\tests\ui\sanity.py -v
+python -m pytest -x
+python -m pytest .\tests --collect-only
 ```
 
 To generate and open a self-contained HTML report:
@@ -41,13 +77,6 @@ To watch the browser while UI tests run:
 ```powershell
 $env:HEADLESS = "false"
 python -m pytest .\tests -m ui
-```
-
-The UI sanity suite is collected from `tests/ui/sanity.py` and can be run
-directly with:
-
-```powershell
-python -m pytest .\tests\ui\sanity.py
 ```
 
 ## Repeated batch runs
