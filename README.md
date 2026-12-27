@@ -96,6 +96,25 @@ To run the batch once for verification:
 The batch uses `.venv\Scripts\python.exe` when the project virtual environment
 exists; otherwise, it uses `python` from `PATH`.
 
+Configure the batch from PowerShell or Command Prompt, for example
+
+```powershell
+.\run_tests_loop.bat --headless --interval 10 --max-runs 3
+.\run_tests_loop.bat --headed --once
+```
+
+The defaults are headed mode, a five-second delay, and two runs.
+`--max-runs 0` means unlimited. Numeric values must be whole numbers from
+0 to 999999 without leading zeros. The delay occurs after each completed run.
+
+Failed UI tests save a full-page screenshot and Playwright trace under
+`test-results/artifacts/` when the page is available. Successful tests discard
+their traces. Set `ARTIFACT_DIR` to change the output directory. Open a trace
+with `python -m playwright show-trace PATH_TO_TRACE.zip`.
+New HTML reports also embed failure screenshots. Expand the failed test row
+and select the failure screenshot in its extras to view it.
+Artifacts can contain page content and test data, so review them before sharing.
+
 The target URL can be overridden with `BASE_URL`, for example:
 
 ```powershell
