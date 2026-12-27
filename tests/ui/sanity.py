@@ -87,7 +87,7 @@ def test_drag_and_drop_swaps_columns(page: Page) -> None:
 @pytest.mark.ui
 def test_drag_drop_circles(page: Page) -> None:
     drag_and_drop_page = DragAndDropPage(page)
-    drag_and_drop_page.open("/drag-and-drop")
+    drag_and_drop_page.open("/drag-and-drop-circles")
 
     expect(drag_and_drop_page.red_circle).to_be_visible()
     expect(drag_and_drop_page.blue_circle).to_be_visible()
